@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=M−1 the larger zero-absorption order equals M and still has a finite integral. M=0 and n=0 are excluded by the displayed inequalities.",
+      "clause": "finite-orders",
+      "conclusion": "The real-valued instances of the formula are exactly 1≤n<M since the two orders are n and n+1.",
+      "definitions": "M is the positive number of open channels. The order n indexes the power of each eigenvalue of the time-delay matrix before averaging the trace.",
+      "dependencies": "The natural-number quantifiers specify the domain. The rate factor x_i^M in the zero-absorption Laguerre law supplies the exact integrability threshold.",
+      "hypotheses": "At γ=0 the k-th moment contains one factor x_i^(M−k) in each summand. It is integrable for integer k≤M and diverges for k>M by restricting the other rates away from zero and from each other.",
+      "nonvacuity": "M=2,n=1 is the smallest admissible pair. The model assigns finite positive mass to its rate and auxiliary support and both moments at zero exist.",
+      "quantifiers": "Every fixed pair M,n in the domain is tested, so the bound may depend on the pair.",
+      "scope_and_credit": "The finite-M qualification is Novaes’s sentence after Eq. (41). The range n<M makes explicit the finiteness domain of Eq. (40).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Using non-strict coordinate inequalities changes only Lebesgue-null boundaries relative to strict inequalities.",
+      "clause": "joint-law",
+      "conclusion": "The two Vandermonde squares, exponential and bilinear product yield exactly the frozen weight. The weight is extended by zero outside its support.",
+      "definitions": "In Grabsch’s law Γ_i is an inverse delay rate in dwell-time units. Put Γ_i=γ+x_i and t_j=γu_j. The shift in the rate exponential and the factor γ^(M²) from the auxiliary Vandermonde and Jacobian cancel under normalization.",
+      "dependencies": "Uses Fin M, real exponentials, finite products and finite-dimensional Lebesgue volume.",
+      "hypotheses": "The law uses perfect coupling and broken time-reversal symmetry β=2. There are M rates and M auxiliary variables. Positive γ makes the scaling of the auxiliary variables invertible.",
+      "nonvacuity": "At strictly positive distinct x and distinct 0<u<1 the weight is positive. The rate exponential controls polynomial growth and the auxiliary domain is compact.",
+      "quantifiers": "Each of the M inverse rates and M auxiliary coordinates is integrated in the specified domain.",
+      "scope_and_credit": "Aurélien Grabsch, arXiv:1909.01002v2, Eqs. (3)–(4), N=M and β=2. Novaes §2 fixes dwell-time units.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the observable is the mean normalized Wigner delay. At n≥2 the power applies inside the sum.",
+      "clause": "spectral-observable",
+      "conclusion": "Lean computes the spectral power sum and divides its weighted integral by the mass of the joint weight.",
+      "definitions": "Proper delays are the reciprocals of Γ_i. The quotient is the expectation under the joint law, and the inner sum divided by M is the normalized trace of Q^n.",
+      "dependencies": "Uses real division, natural powers, finite summation and Mathlib Lebesgue integrals.",
+      "hypotheses": "The absorbing-domain formula has M>0 and γ>0, so the observable is bounded. At γ=0 the two moments of the proposition have orders at most M and are integrable.",
+      "nonvacuity": "For γ>0 the observable is bounded by γ^(−n) on the support and the denominator is strictly positive.",
+      "quantifiers": "The integral uses the nth power of each of the M proper delays for the chosen moment order n.",
+      "scope_and_credit": "Novaes’s Eqs. (2)–(3), (13)–(16), and definition of P_n immediately before Eq. (40).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x_i=0 the Lean inverse has a totalized value. These coordinate faces have zero Lebesgue measure. The largest included order M has exponent zero on the corresponding rate factor after cancellation.",
+      "clause": "zero-absorption",
+      "conclusion": "Each ratio at γ=0 represents a normalized Laguerre moment. The auxiliary Vandermonde integral factors out of both numerator and denominator.",
+      "definitions": "At zero the joint weight separates into the auxiliary Vandermonde square and e^(−M Σx_i) Δ(x)^2 ∏ x_i^M. The mass of the auxiliary factor cancels in the normalized moment.",
+      "dependencies": "The same frozen Lean weight and integral are evaluated at γ=0. Keeping the auxiliary cube fixed preserves the positive multiplicative constant.",
+      "hypotheses": "Both orders are at most M by n<M, so the factor x_i^M in the density cancels the moment singularity up to a nonnegative power of x_i.",
+      "nonvacuity": "The separated auxiliary factor has positive finite mass. The x-integrands for the two orders agree almost everywhere with integrable polynomial-exponential functions.",
+      "quantifiers": "For each pair of natural numbers 1≤n<M the two zero-absorption inputs retain precisely the same M and use orders n and n+1.",
+      "scope_and_credit": "Grabsch Eq. (2) and the zero-absorption reduction after Eq. (56), together with Novaes’s two evaluations at zero in Eq. (40).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the admissible pair M=2,n=1, the written calculation gives a γ² log(1/γ) term, so the quadratic remainder has mathematical content even when the linear coefficient agrees.",
+      "clause": "quadratic-remainder",
+      "conclusion": "The eventual quadratic error bound matches the O(γ²) in Eq. (40) including its sign and power.",
+      "definitions": "Absolute error is measured after subtracting the constant P_n(0) and the signed linear term −(n/2)P_{n+1}(0)γ.",
+      "dependencies": "The bound uses real order and absolute value after subtraction of the prescribed constant and linear terms. The right-hand side is the natural power γ² times a real constant.",
+      "hypotheses": "Absorption tends to zero through positive γ at fixed finite M. The order range ensures both real zero-absorption moments in the formula exist.",
+      "nonvacuity": "δ>0 ensures a nonempty positive interval, and the inequality is required throughout that interval.",
+      "quantifiers": "For each fixed admissible M,n there are C≥0 and δ>0. Every 0<γ<δ must satisfy the same bound.",
+      "scope_and_credit": "The asserted signed expansion is Novaes’s Eq. (40), which follows the second-moment examples and is conjectured for finite M.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "23d3df654efaa5040d7aa42901a9525cdcd816a24f00818257fa8eb9dede3fbf",
+  "repository": "lean4human/L4H-20261209-040956-3ABB-NovaesWeakAbsorptionSpectralMoments",
+  "reviewer_operation": "site-review-soUwDGRJK7O3a9alEBPsQMUk2eZ0DLmTTgs3oGV9ed4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and Lean implement the normalized unitary-class Grabsch law in dwell-time units, the trace of the nth power, the two finite zero-absorption moments and the signed linear coefficient with a right-hand quadratic remainder for each admissible finite pair. The first arXiv version supplies the exact statement and its attribution. The pinned strong-absorption declarations verify the separate Eqs. (54), (55), and (58).",
+  "source_digest": "98a4a9e5197f51c39517c202ea5fe1a26984b3d6e1fe136d2255a6153cd4773f",
+  "target_id": "proposition"
+}
