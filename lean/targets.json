@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-040956-3ABB-NovaesWeakAbsorptionSpectralMoments",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider chaotic scattering with broken time-reversal symmetry and a fixed positive integer number $M$ of open channels, in perfectly coupled unitary-class random matrix theory. Measure times in units of the dwell time $\\tau_d$. For $\\gamma=\\tau_d/\\tau_a>0$, let $Q(\\gamma)=(I_M-R)/\\gamma$ be the time-delay matrix defined by the reflection matrix $R=SS^\\dagger$ at the absorbing energy. Let $P_k(\\gamma)=M^{-1}\\langle\\operatorname{Tr}(Q(\\gamma)^k)\\rangle$.\n\nUse the normalized inverse-delay-rate law of Grabsch. Write the inverse delay rates as $\\gamma+x_i$ and use auxiliary coordinates $u_j\\in[0,1]$. On $[0,\\infty)^M\\times[0,1]^M$, with $\\Delta(z)=\\prod_{i<j}(z_i-z_j)$, the weight and spectral moment are\n\n$$\nW_\\gamma(x,u)=e^{-M(\\sum_i x_i+\\gamma\\sum_j u_j)}\\,\\Delta(x)^2\\Delta(u)^2\n              \\prod_{i,j=1}^M(x_i+\\gamma(1-u_j)),\n\\qquad\nP_k(\\gamma)=\\frac{\\displaystyle\\int W_\\gamma(x,u)\\,\n             \\frac1M\\sum_{i=1}^M(x_i+\\gamma)^{-k}\\,dx\\,du}\n                   {\\displaystyle\\int W_\\gamma(x,u)\\,dx\\,du}.\n$$\n\nAt $\\gamma=0$, the same rescaled weight gives the no-absorption law. Its $x$-marginal is proportional to $e^{-M\\sum_i x_i}\\Delta(x)^2\\prod_i x_i^M$. Does Novaes’s Eq. (40) take the following form for every pair of positive integers $M,n$ with $n<M$?\n\n$$\nP_n(\\gamma)=P_n(0)-\\frac n2 P_{n+1}(0)\\,\\gamma+O(\\gamma^2)\n\\qquad(\\gamma\\downarrow0).\n$$\n\nThe remainder is absolute and is bounded by $C\\gamma^2$ for all sufficiently small positive $\\gamma$, with constants allowed to depend on $M,n$.",
+          "title": "Novaes’s finite-channel weak-absorption spectral-moment conjecture",
+          "value": "The relation predicts that one zero-absorption spectral moment fixes the linear response of the previous moment for a cavity with a fixed number of channels. Its remainder also specifies how accurately those two terms approximate the spectral moment near zero absorption."
+        },
+        "zh": {
+          "statement": "考虑时间反演对称性破缺且有固定正整数 $M$ 个开放通道的混沌散射，采用完美耦合的酉对称类随机矩阵模型。以驻留时间 $\\tau_d$ 为时间单位。设 $\\gamma=\\tau_d/\\tau_a>0$，时延矩阵为 $Q(\\gamma)=(I_M-R)/\\gamma$，其中 $R=SS^\\dagger$ 是吸收能量处的反射矩阵。记 $P_k(\\gamma)=M^{-1}\\langle\\operatorname{Tr}(Q(\\gamma)^k)\\rangle$。\n\n采用 Grabsch 的归一化逆时延率分布。将逆时延率记为 $\\gamma+x_i$，辅助变量记为 $u_j\\in[0,1]$。在 $[0,\\infty)^M\\times[0,1]^M$ 上记 $\\Delta(z)=\\prod_{i<j}(z_i-z_j)$，权重与谱矩为\n\n$$\nW_\\gamma(x,u)=e^{-M(\\sum_i x_i+\\gamma\\sum_j u_j)}\\,\\Delta(x)^2\\Delta(u)^2\n              \\prod_{i,j=1}^M(x_i+\\gamma(1-u_j)),\n\\qquad\nP_k(\\gamma)=\\frac{\\displaystyle\\int W_\\gamma(x,u)\\,\n             \\frac1M\\sum_{i=1}^M(x_i+\\gamma)^{-k}\\,dx\\,du}\n                   {\\displaystyle\\int W_\\gamma(x,u)\\,dx\\,du}.\n$$\n\n在 $\\gamma=0$ 时，同一重标度权重给出无吸收分布，其 $x$ 边缘密度正比于 $e^{-M\\sum_i x_i}\\Delta(x)^2\\prod_i x_i^M$。对每组满足 $n<M$ 的正整数 $M,n$，Novaes 的式（40）是否都满足下式？\n\n$$\nP_n(\\gamma)=P_n(0)-\\frac n2 P_{n+1}(0)\\,\\gamma+O(\\gamma^2)\n\\qquad(\\gamma\\downarrow0).\n$$\n\n余项取绝对值，并要求对所有充分小的正 $\\gamma$ 都由 $C\\gamma^2$ 控制。常数可依赖于 $M,n$。",
+          "title": "Novaes 的有限通道弱吸收谱矩猜想",
+          "value": "该关系预测，当通道数固定时，一个零吸收谱矩决定低一阶谱矩的线性响应。余项给出这两项在吸收趋于零时逼近谱矩的精度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcel Novaes"
+        ],
+        "locator": "arXiv:2305.18235v1, §4, p. 6, Eq. (40) and the conjecture sentence after Eq. (41).",
+        "path": "README.md",
+        "prior_credit": "Novaes derived the weak-absorption Schur-moment expansion and gave second-moment examples in Eqs. (35)–(39). Grabsch supplied the joint law and, as cited by Novaes, the large-channel case of the separate cumulant relation Eq. (41). The pinned TrureTuring declarations establish the strong-absorption relations Eqs. (54), (55), and (58).",
+        "revision": "ce9790c1cba818f5e7870f254b25e716b281a66e",
+        "sha256": "98a4a9e5197f51c39517c202ea5fe1a26984b3d6e1fe136d2255a6153cd4773f"
+      },
+      "state": "preparing",
+      "target_digest": "03289f524f0872ee36de3c438b824740d839673a64852ebff7e8a0d28e3154b5"
+    }
+  }
 }
