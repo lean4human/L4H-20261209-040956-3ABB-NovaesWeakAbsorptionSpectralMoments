@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every pair of positive integers $M,n$ with $n<M$",
+      "id": "finite-orders",
+      "lean_fragment": "∀ M n : ℕ, 1 ≤ n → n < M →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write the inverse delay rates as $\\gamma+x_i$ and use auxiliary coordinates $u_j\\in[0,1]$.",
+      "id": "joint-law",
+      "lean_fragment": "if (∀ i, 0 ≤ p.1 i) ∧ (∀ j, 0 ≤ p.2 j ∧ p.2 j ≤ 1) then\n      Real.exp (-(M : ℝ) * ((∑ i, p.1 i) + γ * (∑ j, p.2 j))) *\n        vandermondeSq p.1 * vandermondeSq p.2 *\n        ∏ i, ∏ j, (p.1 i + γ * (1 - p.2 j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_k(\\gamma)=M^{-1}\\langle\\operatorname{Tr}(Q(\\gamma)^k)\\rangle$.",
+      "id": "spectral-observable",
+      "lean_fragment": "weight M γ p * ((M : ℝ)⁻¹ * ∑ i, ((γ + p.1 i)⁻¹) ^ n)) /\n    (∫ p : (Fin M → ℝ) × (Fin M → ℝ), weight M γ p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $\\gamma=0$, the same rescaled weight gives the no-absorption law.",
+      "id": "zero-absorption",
+      "lean_fragment": "NovaesWeakSpectral.spectralMoment M n 0 -\n            (n : ℝ) / 2 * NovaesWeakSpectral.spectralMoment M (n + 1) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The remainder is absolute and is bounded by $C\\gamma^2$ for all sufficiently small positive $\\gamma$, with constants allowed to depend on $M,n$.",
+      "id": "quadratic-remainder",
+      "lean_fragment": "∃ C δ : ℝ, 0 ≤ C ∧ 0 < δ ∧\n      ∀ γ : ℝ, 0 < γ → γ < δ →\n        |NovaesWeakSpectral.spectralMoment M n γ -\n          (NovaesWeakSpectral.spectralMoment M n 0 -\n            (n : ℝ) / 2 * NovaesWeakSpectral.spectralMoment M (n + 1) 0 * γ)|\n          ≤ C * γ ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce9790c1cba818f5e7870f254b25e716b281a66e",
+  "reading": {
+    "en": {
+      "contribution": "For each finite channel count and moment order for which both zero-absorption moments are finite, Eq. (40) asks for the stated linear term and a right-hand O(γ²) remainder.",
+      "credit": "Marcel Novaes posed the conjecture in arXiv:2305.18235v1, §4, Eq. (40), p. 6, in the paragraph following Eq. (41). Aurélien Grabsch derived the finite-channel random-matrix law in arXiv:1909.01002v2, Eqs. (3)–(4). Novaes’s large-channel attribution to Grabsch concerns the adjacent cumulant relation in Eq. (41).",
+      "motivation": "The proposed weak-absorption expansion relates the linear response of a spectral moment to the next zero-absorption moment and specifies a quadratic error bound.",
+      "statement": "Consider chaotic scattering with broken time-reversal symmetry and a fixed positive integer number $M$ of open channels, in perfectly coupled unitary-class random matrix theory. Measure times in units of the dwell time $\\tau_d$. For $\\gamma=\\tau_d/\\tau_a>0$, let $Q(\\gamma)=(I_M-R)/\\gamma$ be the time-delay matrix defined by the reflection matrix $R=SS^\\dagger$ at the absorbing energy. Let $P_k(\\gamma)=M^{-1}\\langle\\operatorname{Tr}(Q(\\gamma)^k)\\rangle$.\n\nUse the normalized inverse-delay-rate law of Grabsch. Write the inverse delay rates as $\\gamma+x_i$ and use auxiliary coordinates $u_j\\in[0,1]$. On $[0,\\infty)^M\\times[0,1]^M$, with $\\Delta(z)=\\prod_{i<j}(z_i-z_j)$, the weight and spectral moment are\n\n$$\nW_\\gamma(x,u)=e^{-M(\\sum_i x_i+\\gamma\\sum_j u_j)}\\,\\Delta(x)^2\\Delta(u)^2\n              \\prod_{i,j=1}^M(x_i+\\gamma(1-u_j)),\n\\qquad\nP_k(\\gamma)=\\frac{\\displaystyle\\int W_\\gamma(x,u)\\,\n             \\frac1M\\sum_{i=1}^M(x_i+\\gamma)^{-k}\\,dx\\,du}\n                   {\\displaystyle\\int W_\\gamma(x,u)\\,dx\\,du}.\n$$\n\nAt $\\gamma=0$, the same rescaled weight gives the no-absorption law. Its $x$-marginal is proportional to $e^{-M\\sum_i x_i}\\Delta(x)^2\\prod_i x_i^M$. Does Novaes’s Eq. (40) take the following form for every pair of positive integers $M,n$ with $n<M$?\n\n$$\nP_n(\\gamma)=P_n(0)-\\frac n2 P_{n+1}(0)\\,\\gamma+O(\\gamma^2)\n\\qquad(\\gamma\\downarrow0).\n$$\n\nThe remainder is absolute and is bounded by $C\\gamma^2$ for all sufficiently small positive $\\gamma$, with constants allowed to depend on $M,n$.",
+      "title": "Novaes’s finite-channel weak-absorption spectral-moment conjecture"
+    },
+    "zh": {
+      "contribution": "式（40）询问对每组使两个零吸收矩均有限的通道数与矩阶，所列线性项和右侧 O(γ²) 余项是否成立。",
+      "credit": "Marcel Novaes 在 arXiv:2305.18235v1 第 4 节第 6 页式（40）及式（41）后的段落提出猜想。Aurélien Grabsch 在 arXiv:1909.01002v2 式（3）–（4）给出有限通道随机矩阵分布。Novaes 归功于 Grabsch 的大通道结果对应相邻的累积量关系式（41）。",
+      "motivation": "弱吸收展开把一个谱矩的线性响应与高一阶零吸收谱矩联系起来，并给出二次余项界。",
+      "statement": "考虑时间反演对称性破缺且有固定正整数 $M$ 个开放通道的混沌散射，采用完美耦合的酉对称类随机矩阵模型。以驻留时间 $\\tau_d$ 为时间单位。设 $\\gamma=\\tau_d/\\tau_a>0$，时延矩阵为 $Q(\\gamma)=(I_M-R)/\\gamma$，其中 $R=SS^\\dagger$ 是吸收能量处的反射矩阵。记 $P_k(\\gamma)=M^{-1}\\langle\\operatorname{Tr}(Q(\\gamma)^k)\\rangle$。\n\n采用 Grabsch 的归一化逆时延率分布。将逆时延率记为 $\\gamma+x_i$，辅助变量记为 $u_j\\in[0,1]$。在 $[0,\\infty)^M\\times[0,1]^M$ 上记 $\\Delta(z)=\\prod_{i<j}(z_i-z_j)$，权重与谱矩为\n\n$$\nW_\\gamma(x,u)=e^{-M(\\sum_i x_i+\\gamma\\sum_j u_j)}\\,\\Delta(x)^2\\Delta(u)^2\n              \\prod_{i,j=1}^M(x_i+\\gamma(1-u_j)),\n\\qquad\nP_k(\\gamma)=\\frac{\\displaystyle\\int W_\\gamma(x,u)\\,\n             \\frac1M\\sum_{i=1}^M(x_i+\\gamma)^{-k}\\,dx\\,du}\n                   {\\displaystyle\\int W_\\gamma(x,u)\\,dx\\,du}.\n$$\n\n在 $\\gamma=0$ 时，同一重标度权重给出无吸收分布，其 $x$ 边缘密度正比于 $e^{-M\\sum_i x_i}\\Delta(x)^2\\prod_i x_i^M$。对每组满足 $n<M$ 的正整数 $M,n$，Novaes 的式（40）是否都满足下式？\n\n$$\nP_n(\\gamma)=P_n(0)-\\frac n2 P_{n+1}(0)\\,\\gamma+O(\\gamma^2)\n\\qquad(\\gamma\\downarrow0).\n$$\n\n余项取绝对值，并要求对所有充分小的正 $\\gamma$ 都由 $C\\gamma^2$ 控制。常数可依赖于 $M,n$。",
+      "title": "Novaes 的有限通道弱吸收谱矩猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-040956-3ABB-NovaesWeakAbsorptionSpectralMoments",
+  "review_scope": {
+    "boundary_cases": "M=n+1 is included, with P_{n+1}(0)=P_M(0) finite. For M=1 no positive n satisfies the finiteness conditions. The zero-absorption value uses the rescaled auxiliary cube at γ=0.",
+    "correspondence": {
+      "conclusion": "At fixed M and n, P_n(γ) = P_n(0) − (n/2) P_{n+1}(0) γ + O(γ²) for γ decreasing to zero through positive values.",
+      "correspondence": "The rescaled joint weight, normalized Lebesgue integrals, order of trace and power, two zero-absorption values, negative linear term and eventual absolute bound implement the displayed formula.",
+      "definitions": "Novaes’s Eqs. (2)–(3), (13)–(16), and dwell-time convention specify γ, Q, and the trace of its nth power. The β=2, perfectly coupled Grabsch Eqs. (3)–(4) give the normalized eigenvalue model used by the manuscript.",
+      "hypotheses": "M and n are positive integers and n<M, the real-valued domain of Eq. (40) where both P_n(0) and P_{n+1}(0) are finite. Time-reversal symmetry is broken and the model uses dwell-time units.",
+      "reviewer": "site-review-soUwDGRJK7O3a9alEBPsQMUk2eZ0DLmTTgs3oGV9ed4",
+      "scope": "Finite-channel Eq. (40) in the specified random-matrix model. Eq. (41) concerns cumulants. The large-channel trace-moment suggestion in Eq. (32) and the strong-absorption conjectures Eqs. (54), (55), (58) ask for different expansions.",
+      "source_statement": "Novaes, arXiv:2305.18235v1, §4, p. 6, Eq. (40) and the finite-M conjecture sentence after Eq. (41)."
+    },
+    "dependencies": "The target uses Mathlib real finite products, exponentials and Lebesgue Bochner integration. The relation between this explicit normalized model and the physical setup is from Grabsch's cited joint law.",
+    "domains": "M,n are naturals with 1≤n<M. The real variables x and u lie in a nonnegative orthant and a unit cube of dimension M each. γ is real and approaches zero from above.",
+    "nonvacuity": "M=2,n=1 qualifies. For any admissible dimensions the density is positive on an open set of strictly positive pairwise distinct rates and pairwise distinct interior auxiliary variables. Its mass is finite and positive. The two zero-absorption weighted moments are integrable by polynomial times exponential estimates.",
+    "preparer": "site-publication-ce9790c1cba818f5e7870f254b25e716b281a66e",
+    "reviewer": "site-review-soUwDGRJK7O3a9alEBPsQMUk2eZ0DLmTTgs3oGV9ed4",
+    "source_sha256": "98a4a9e5197f51c39517c202ea5fe1a26984b3d6e1fe136d2255a6153cd4773f",
+    "target_digest": "03289f524f0872ee36de3c438b824740d839673a64852ebff7e8a0d28e3154b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcel Novaes"
+    ],
+    "locator": "arXiv:2305.18235v1, §4, p. 6, Eq. (40) and the conjecture sentence after Eq. (41).",
+    "path": "README.md",
+    "prior_credit": "Novaes derived the weak-absorption Schur-moment expansion and gave second-moment examples in Eqs. (35)–(39). Grabsch supplied the joint law and, as cited by Novaes, the large-channel case of the separate cumulant relation Eq. (41). The pinned TrureTuring declarations establish the strong-absorption relations Eqs. (54), (55), and (58).",
+    "revision": "ce9790c1cba818f5e7870f254b25e716b281a66e",
+    "sha256": "98a4a9e5197f51c39517c202ea5fe1a26984b3d6e1fe136d2255a6153cd4773f"
+  },
+  "source_digest": "98a4a9e5197f51c39517c202ea5fe1a26984b3d6e1fe136d2255a6153cd4773f",
+  "sources": {
+    "README.md": {
+      "sha256": "98a4a9e5197f51c39517c202ea5fe1a26984b3d6e1fe136d2255a6153cd4773f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Integral.Bochner.Basic\nimport Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar\nimport Mathlib.Analysis.SpecialFunctions.Exp\n\nopen MeasureTheory\nopen scoped BigOperators\n\n/-- The squared Vandermonde of a vector of rates or auxiliary variables. -/\nnoncomputable def NovaesWeakSpectral.vandermondeSq {M : ℕ} (x : Fin M → ℝ) : ℝ :=\n  ∏ i, ∏ j, if i < j then (x i - x j) ^ 2 else 1\n\n/-- Grabsch's unitary-class weight in dwell-time units with rate `γ + x i`\nand auxiliary variable `γ * u j`. The common factor from rescaling the\nauxiliary variables cancels in normalized moments. At zero this formula\ngives the Laguerre weight times an auxiliary factor that also cancels. -/\nnoncomputable def NovaesWeakSpectral.weight (M : ℕ) (γ : ℝ)\n    (p : (Fin M → ℝ) × (Fin M → ℝ)) : ℝ := by\n  classical\n  exact\n    if (∀ i, 0 ≤ p.1 i) ∧ (∀ j, 0 ≤ p.2 j ∧ p.2 j ≤ 1) then\n      Real.exp (-(M : ℝ) * ((∑ i, p.1 i) + γ * (∑ j, p.2 j))) *\n        vandermondeSq p.1 * vandermondeSq p.2 *\n        ∏ i, ∏ j, (p.1 i + γ * (1 - p.2 j))\n    else 0\n\n/-- The normalized mean of the trace of the n-th power of Q. -/\nnoncomputable def NovaesWeakSpectral.spectralMoment (M n : ℕ) (γ : ℝ) : ℝ :=\n  (∫ p : (Fin M → ℝ) × (Fin M → ℝ),\n    weight M γ p * ((M : ℝ)⁻¹ * ∑ i, ((γ + p.1 i)⁻¹) ^ n)) /\n    (∫ p : (Fin M → ℝ) × (Fin M → ℝ), weight M γ p)\n\n/-- Novaes, arXiv:2305.18235v1, Eq. (40), where both zero-absorption\nmoments exist. The remainder is for fixed M and n as γ decreases to zero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M n : ℕ, 1 ≤ n → n < M →\n    ∃ C δ : ℝ, 0 ≤ C ∧ 0 < δ ∧\n      ∀ γ : ℝ, 0 < γ → γ < δ →\n        |NovaesWeakSpectral.spectralMoment M n γ -\n          (NovaesWeakSpectral.spectralMoment M n 0 -\n            (n : ℝ) / 2 * NovaesWeakSpectral.spectralMoment M (n + 1) 0 * γ)|\n          ≤ C * γ ^ 2\n",
+    "state": "preparing",
+    "target_digest": "03289f524f0872ee36de3c438b824740d839673a64852ebff7e8a0d28e3154b5"
+  },
+  "target_id": "proposition"
+}

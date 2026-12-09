@@ -24,6 +24,30 @@
           "value": "该关系预测，当通道数固定时，一个零吸收谱矩决定低一阶谱矩的线性响应。余项给出这两项在吸收趋于零时逼近谱矩的精度。"
         }
       },
+      "review": {
+        "boundary_cases": "M=n+1 is included, with P_{n+1}(0)=P_M(0) finite. For M=1 no positive n satisfies the finiteness conditions. The zero-absorption value uses the rescaled auxiliary cube at γ=0.",
+        "correspondence": {
+          "conclusion": "At fixed M and n, P_n(γ) = P_n(0) − (n/2) P_{n+1}(0) γ + O(γ²) for γ decreasing to zero through positive values.",
+          "correspondence": "The rescaled joint weight, normalized Lebesgue integrals, order of trace and power, two zero-absorption values, negative linear term and eventual absolute bound implement the displayed formula.",
+          "definitions": "Novaes’s Eqs. (2)–(3), (13)–(16), and dwell-time convention specify γ, Q, and the trace of its nth power. The β=2, perfectly coupled Grabsch Eqs. (3)–(4) give the normalized eigenvalue model used by the manuscript.",
+          "hypotheses": "M and n are positive integers and n<M, the real-valued domain of Eq. (40) where both P_n(0) and P_{n+1}(0) are finite. Time-reversal symmetry is broken and the model uses dwell-time units.",
+          "reviewer": "site-review-soUwDGRJK7O3a9alEBPsQMUk2eZ0DLmTTgs3oGV9ed4",
+          "scope": "Finite-channel Eq. (40) in the specified random-matrix model. Eq. (41) concerns cumulants. The large-channel trace-moment suggestion in Eq. (32) and the strong-absorption conjectures Eqs. (54), (55), (58) ask for different expansions.",
+          "source_statement": "Novaes, arXiv:2305.18235v1, §4, p. 6, Eq. (40) and the finite-M conjecture sentence after Eq. (41)."
+        },
+        "dependencies": "The target uses Mathlib real finite products, exponentials and Lebesgue Bochner integration. The relation between this explicit normalized model and the physical setup is from Grabsch's cited joint law.",
+        "domains": "M,n are naturals with 1≤n<M. The real variables x and u lie in a nonnegative orthant and a unit cube of dimension M each. γ is real and approaches zero from above.",
+        "evidence": {
+          "audit_sha256": "dd6b8626682d286c2595d0a1dacf9999d159b15626307db2538e31d0f7ff63f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "23d3df654efaa5040d7aa42901a9525cdcd816a24f00818257fa8eb9dede3fbf"
+        },
+        "nonvacuity": "M=2,n=1 qualifies. For any admissible dimensions the density is positive on an open set of strictly positive pairwise distinct rates and pairwise distinct interior auxiliary variables. Its mass is finite and positive. The two zero-absorption weighted moments are integrable by polynomial times exponential estimates.",
+        "preparer": "site-publication-ce9790c1cba818f5e7870f254b25e716b281a66e",
+        "reviewer": "site-review-soUwDGRJK7O3a9alEBPsQMUk2eZ0DLmTTgs3oGV9ed4",
+        "source_sha256": "98a4a9e5197f51c39517c202ea5fe1a26984b3d6e1fe136d2255a6153cd4773f",
+        "target_digest": "03289f524f0872ee36de3c438b824740d839673a64852ebff7e8a0d28e3154b5"
+      },
       "source": {
         "authors": [
           "Marcel Novaes"
@@ -34,7 +58,7 @@
         "revision": "ce9790c1cba818f5e7870f254b25e716b281a66e",
         "sha256": "98a4a9e5197f51c39517c202ea5fe1a26984b3d6e1fe136d2255a6153cd4773f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03289f524f0872ee36de3c438b824740d839673a64852ebff7e8a0d28e3154b5"
     }
   }
